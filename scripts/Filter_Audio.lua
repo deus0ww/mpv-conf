@@ -1,4 +1,4 @@
--- deus0ww - 2026-10-24
+-- deus0ww - 2026-11-28
 
 local mp      = require 'mp'
 local utils   = require 'mp.utils'
@@ -24,13 +24,20 @@ add({
     is_lavfi = true,
     reset_on_load = true,
     filters = {
-    -- https://ffmpeg.org/ffmpeg-filters.html#anlmdn
-        -- s: Strength.                     (0.00001)       (0.00001 - 10)
-        -- p: Patch radius duration.        (0.002)         (0.001 - 0.1 s)
-        -- r: Research radius duration.     (0.006)         (0.002 - 0.3 s)
-        -- m: Smooth factor.                (11)            (1 - 15)
-        'anlmdn=s=0.01:m=15',
-        'anlmdn=s=0.10:m=15',
+    -- https://github.com/richardpl/arnndn-models
+    -- https://github.com/GregorR/rnnoise-models
+    -- https://ffmpeg.org/ffmpeg-filters.html#arnndn
+    	-- model: Mdel file to load (required)
+    	-- mix:   How much to mix filtered samples into final output  (1)
+		-- General:
+        'arnndn=model=/Users/Shared/Library/mpv/data/arnndn/mp.rnnn:mix=1',
+        'arnndn=model=/Users/Shared/Library/mpv/data/arnndn/cb.rnnn:mix=1',
+		-- Voice:
+        'arnndn=model=/Users/Shared/Library/mpv/data/arnndn/lq.rnnn:mix=1',
+        'arnndn=model=/Users/Shared/Library/mpv/data/arnndn/bd.rnnn:mix=1',
+		-- Speech:
+        -- 'arnndn=model=/Users/Shared/Library/mpv/data/arnndn/std.rnnn:mix=1',
+        -- 'arnndn=model=/Users/Shared/Library/mpv/data/arnndn/sh.rnnn:mix=1',
 
     -- https://ffmpeg.org/ffmpeg-filters.html#afftdn
     	-- nr: Noise Reduction              (12)            (0.01 - 97)
@@ -44,6 +51,14 @@ add({
         'afftdn=nr=24:nf=-36:tn=1',
         'afftdn=nr=30:nf=-36:tn=1',
         'afftdn=nr=36:nf=-36:tn=1',
+
+    -- https://ffmpeg.org/ffmpeg-filters.html#anlmdn
+        -- s: Strength.                     (0.00001)       (0.00001 - 10)
+        -- p: Patch radius duration.        (0.002)         (0.001 - 0.1 s)
+        -- r: Research radius duration.     (0.006)         (0.002 - 0.3 s)
+        -- m: Smooth factor.                (11)            (1 - 15)
+        'anlmdn=s=0.01:m=15',
+        'anlmdn=s=0.10:m=15',
     },
 })
 
@@ -82,7 +97,7 @@ add({
         'pan=stereo|FL<1.000*FC+0.707*FL+0.500*SL+0.500*BL+0.000*LFE|FR<1.000*FC+0.707*FR+0.500*SR+0.500*BR+0.000*LFE', -- Nightmode
 
     -- https://ffmpeg.org/ffmpeg-filters.html#sofalizer
-        'sofalizer=sofa=/Users/Shared/Library/mpv/sofa/ClubFritz7.sofa:interpolate=yes',
+        'sofalizer=sofa=/Users/Shared/Library/mpv/data/sofa/ClubFritz7.sofa:interpolate=yes',
     },
 })
 
