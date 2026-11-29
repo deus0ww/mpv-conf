@@ -415,6 +415,25 @@ local g13      = {
     blur       = g13_path .. 'gaussianBlur.glsl',
 }
 
+-- nlmeans by AN3223
+-- https://github.com/AN3223/dotfiles/tree/master/.config/mpv/shaders
+local nlmeans_path = shaders_path .. 'nlmeans/'
+local nl           = {
+    l         = nlmeans_path .. 'nlmeans_light.glsl',
+    ls        = nlmeans_path .. 'nlmeans_light_sharpen_only.glsl',
+    lsd       = nlmeans_path .. 'nlmeans_light_sharpen_denoise.glsl',
+    
+    lt        = nlmeans_path .. 'nlmeans_light_temporal.glsl',
+    ltsd      = nlmeans_path .. 'nlmeans_light_temporal_sharpen_denoise.glsl',
+
+    means     = nlmeans_path .. 'nlmeans.glsl',
+    s         = nlmeans_path .. 'nlmeans_sharpen_only.glsl',
+    sd        = nlmeans_path .. 'nlmeans_sharpen_denoise.glsl',
+    
+    t         = nlmeans_path .. 'nlmeans_temporal.glsl',
+    tsd       = nlmeans_path .. 'nlmeans_temporal_sharpen_denoise.glsl',
+}
+
 -- NNEDI3 by Bjin
 -- https://github.com/bjin/mpv-prescalers
 local nnedi_path = shaders_path .. 'nnedi3/'
@@ -535,25 +554,28 @@ end
 local function default_shaders()
     local s = {}
 
+
+    -- Denoiser
+	s[1]  = '' -- nl.lt
     -- Luma Doubler
-	s[1] = ({[1]='',      [2]=aiu.p2x3,     [3]=aiu.p3x3,     [4]=(is_high_fps() and nnedi.n64_w4c or nnedi.n128_w4c )})[minmax_scale(1, 4)]
+	s[2]  = ({[1]='',      [2]=aiu.p2x3,     [3]=aiu.p3x3,     [4]=(is_high_fps() and nnedi.n64_w4c or nnedi.n128_w4c )})[minmax_scale(1, 4)]
 	-- Luma Scaler
-    s[2] = ravu.zoom.r3c
+    s[3]  = ravu.zoom.r3c
     -- Luma Sharpener
-    s[3] = '' -- as.luma2
+    s[4]  = '' -- as.luma2
 	-- Chroma Scaler
-    s[4] = is_high_fps() and cfl.fsr or cfl.ravu_r3x
+    s[5]  = is_high_fps() and cfl.fsr or cfl.ravu_r3x
 
 	-- RGB Doubler
-	s[5] = aj.hds
+	s[6]  = aj.hds
 	-- RGB Scaler
-    s[6] = ravu.zoom.rgb_r3c
+    s[7]  = ravu.zoom.rgb_r3c
 	-- RGB Upscale Enhancer
-    s[7] = '' -- ssim.sr
+    s[8]  = '' -- ssim.sr
 	-- RGB Downscale Enhancer
-    s[8] = '' -- ssim.ds
+    s[9]  = '' -- ssim.ds
 	-- RGB Sharpener
-    s[9] = as.rgb2
+    s[10] = as.rgb2
 
     return s
 end
@@ -562,15 +584,21 @@ local sets = {}
 
 sets[#sets+1] = function()
     local s, o, p = default_shaders(), default_options(), default_params()
-    return { shaders = s, options = set_params(o, p), label = 'Photographic [Default]' }
+    return { shaders = s, options = set_params(o, p), label = 'Photographic (Default)' }
 end
 
 sets[#sets+1] = function()
     local s, o, p = default_shaders(), default_options(), default_params()
-    s[1] = ''
-    s[2] = ''
-    s[9] = ''
+    s[2]  = ''
+    s[3]  = ''
+    s[10] = ''
     return { shaders = s, options = set_params(o, p), label = 'Animated' }
+end
+
+sets[#sets+1] = function()
+	local s, o, p = default_shaders(), default_options(), default_params()
+	s[1] = get_scale() > 3  and nl.lt or nl.l
+	return { shaders = s, options = set_params(o, p), label = 'Photographic (Denoised)' }
 end
 
 
