@@ -550,6 +550,9 @@ end
 --	s[1] = ({[1]='',      [2]=aiu.l2x3s,    [3]=aiu.l3x3s,    [4]=aiu.l4x3s,   })[minmax_scale(1, 4)]
 --  s[1] = ({[1]='',      [2]=ani.uhdc,     [3]=ani.uhdc,     [4]=ani.sdc,     })[minmax_scale(1, 4)]
 --  s[1] = ({[1]='',      [2]=cunny.ds8x32, [3]=cunny.ds8x32, [4]=ani.sdc,     })[minmax_scale(1, 4)]
+--  s[1] = ({[1]='',      [2]=cunny.s3x12,  [3]=cunny.s4x16,  [4]=cunny.s4x24,  [5]=cunny.s4x24,  [6]=cunny.s4x24,  [7]=cunny.s4x32  })[minmax_scale(1, 7)]
+--  s[1] = ({[1]='',      [2]=cunny.ds3x12, [3]=cunny.ds4x16, [4]=cunny.ds4x24, [5]=cunny.ds4x24, [6]=cunny.ds4x24, [7]=cunny.ds4x32, [8]=cunny.ds8x32 })[minmax_scale(1, 8)]
+--  s[1] = ({[1]='',      [2]=cunny.sfaster,[3]=cunny.sfast  ,[4]=cunny.s3x12,  [5]=cunny.s4x12,  [6]=cunny.s4x16,  [7]=cunny.s4x24,  [8]=cunny.s4x32  })[minmax_scale(1, 8)]
 
 local function default_shaders()
     local s = {}

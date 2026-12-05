@@ -1,4 +1,4 @@
--- deus0ww - 2026-10-28
+-- deus0ww - 2026-12-02
 
 local mp      = require 'mp'
 local utils   = require 'mp.utils'
@@ -47,7 +47,7 @@ add({
     name = 'DenoiseVideo',
     filter_type = 'video',
     is_lavfi = true,
-    default_index = 2,
+    default_index = 1,
     reset_on_load = false,
     filters = {
     -- https://ffmpeg.org/ffmpeg-filters.html#hqdn3d
